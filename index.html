@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ghost of You</title>
+<meta name="description" content="A party game for phones. Five ghosts, one of them your friend playing live. Spot the living one.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3d0f18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236e1a27'/%3E%3Cpath d='M7 27V14a9 9 0 0118 0v13l-3-3-3 3-3-3-3 3-3-3z' fill='%23f6ead2'/%3E%3Ccircle cx='13' cy='14' r='1.8'/%3E%3Ccircle cx='19' cy='14' r='1.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar"></header>
+<div id="room"><canvas id="stage" aria-label="The haunted room, seen from above"></canvas><h1 id="title">Ghost of You</h1><div id="count" aria-live="assertive"></div></div>
+<main id="panel"></main>
+<script src="vendor/peerjs.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/host.js"></script>
+<script src="js/net.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
