@@ -19,7 +19,7 @@ It runs in the browser: no install, no accounts, no build step.
 
 ## Put it online
 
-In this repository, open **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`. After a minute or two it is live at `https://<your-username>.github.io/ghost-of-you/`. Create a room there and send friends the invite link.
+In this repository, open **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`. After a minute or two it is live at `https://atharvachavare7.github.io/Ghost-of-you/`. Create a room there and send friends the invite link.
 
 ## Run it locally
 
