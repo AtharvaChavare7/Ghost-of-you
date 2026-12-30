@@ -34,7 +34,8 @@
       Net.available && (invited ? btn('Join room ' + invited, goJoin) : btn('Create a room', () => { const n = who(); if (n) createRoom(n); })),
       Net.available && !invited && el('div', { className: 'row' }, codeIn, btn('Join room', goJoin, 'alt')),
       btn('Practise with bots', () => { const n = name.value.trim() || 'You'; store.set(name.value.trim()); practise(n); }, Net.available ? 'alt' : ''),
-      btn('How to play', rules, 'alt')
+      btn('How to play', rules, 'alt'),
+      el('a', { className: 'back', href: '../', textContent: 'All games' })
     );
   }
   function rules() {

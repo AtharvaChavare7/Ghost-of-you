@@ -2,8 +2,10 @@
 
 Two browser games that share the same room codes and invite links. No install, no accounts, no build step.
 
-- **[Wobble](wobble/)** (3D): cross a rope between two skyscrapers while your friends knock you off. Open `/wobble/`.
-- **Ghost of You** (2D): spot which ghost is your friend playing live. Open `/`.
+The front page (`/`) lets you pick a game.
+
+- **[Wobble](wobble/)** (3D): cross a rope between two skyscrapers while your friends knock you off.
+- **[Ghost of You](ghost/)** (2D): spot which ghost is your friend playing live.
 
 ## Wobble
 
@@ -17,13 +19,13 @@ One player walks, everyone else attacks, then you swap. 2 to 8 players, or pract
 |---|---|
 | Physically based materials (cloth sheen, clearcoat, metal), HDR light and ACES tone mapping | everywhere |
 | Image-based reflections, captured from the city itself | glass, puddles, metal, eyes |
-| Real-time soft shadows that follow the walker | `js/stage.js` |
-| Bloom, colour grading, vignette, chromatic aberration, radial blur when falling, 4x MSAA | `js/stage.js` |
-| Interior mapping: ray-traced rooms behind flat windows | `js/city.js` |
-| Height fog that glows toward the sun, procedural clouds, water and traffic | `js/city.js` |
-| Characters sculpted from signed distance fields, skinned to a 16-bone skeleton | `js/sdf.js`, `js/hero.js` |
-| Inverse kinematics for hands and feet, procedural walking and falling | `js/hero.js` |
-| Dynamic resolution to hold the frame rate | `js/stage.js` |
+| Real-time soft shadows that follow the walker | `wobble/js/stage.js` |
+| Bloom, colour grading, vignette, chromatic aberration, radial blur when falling, 4x MSAA | `wobble/js/stage.js` |
+| Interior mapping: ray-traced rooms behind flat windows | `wobble/js/city.js` |
+| Height fog that glows toward the sun, procedural clouds, water and traffic | `wobble/js/city.js` |
+| Characters sculpted from signed distance fields, skinned to a 16-bone skeleton | `wobble/js/sdf.js`, `wobble/js/hero.js` |
+| Inverse kinematics for hands and feet, procedural walking and falling | `wobble/js/hero.js` |
+| Dynamic resolution to hold the frame rate | `wobble/js/stage.js` |
 
 Everything is generated in code, so there are no model or texture files. Tilt needs an `https` address.
 
@@ -48,7 +50,7 @@ It runs in the browser: no install, no accounts, no build step.
 
 ## Put it online
 
-In this repository, open **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`. After a minute or two it is live at `https://atharvachavare7.github.io/Ghost-of-you/`. Create a room there and send friends the invite link.
+In this repository, open **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`. After a minute or two it is live at `https://atharvachavare7.github.io/Ghost-of-you/`. Pick a game, create a room and send friends the invite link. It also works on Vercel with no extra settings.
 
 ## Run it locally
 
@@ -61,11 +63,11 @@ npm test     # game rules (needs Node 18+)
 
 | File | Job |
 |---|---|
-| `js/engine.js` | Rules: candles, casting, scoring, bot movement |
-| `js/host.js` | Runs the match on the host's phone |
-| `js/net.js` | Rooms over WebRTC, using PeerJS |
-| `js/art.js` | Carpet, candles and ghosts, drawn on canvas |
-| `js/game.js` | Screens, controls and playback |
+| `ghost/js/engine.js` | Rules: candles, casting, scoring, bot movement |
+| `ghost/js/host.js` | Runs the match on the host's phone |
+| `ghost/js/net.js` | Rooms over WebRTC, using PeerJS |
+| `ghost/js/art.js` | Carpet, candles and ghosts, drawn on canvas |
+| `ghost/js/game.js` | Screens, controls and playback |
 
 - **No tell-tale lag.** Every frame is released only when the living player's position arrives. If their connection stutters, all five ghosts pause together.
 - **Recordings are mirrored** and the ghosts reshuffled each round, so the same path is hard to recognise.

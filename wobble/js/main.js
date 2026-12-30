@@ -42,7 +42,7 @@ function home(err = '') {
   const join = () => { const n = who(), c = ci.value.trim().toUpperCase(); if (!n) return; if (c.length !== 4) { note.textContent = 'Room codes are 4 letters.'; return; } joinRoom(c, n); }; ci.onkeydown = e => e.key === 'Enter' && join();
   show('', el('h1', { textContent: 'Wobble' }), el('p', { textContent: 'Cross the rope. Your friends will help you fall.' }), name, note,
     Net.available && (inv ? btn('Join room ' + inv, join) : btn('Create a room', () => { const n = who(); if (n) createRoom(n); })), Net.available && !inv && el('div', { className: 'row' }, ci, btn('Join', join, 'alt')),
-    el('div', { className: 'row' }, btn('Play with bots', () => { mem.set('name', name.value.trim()); askTilt(); practise(name.value.trim() || 'You'); }, 'alt'), btn('How to play', () => { mem.set('name', name.value.trim()); rules(); }, 'alt')));
+    el('div', { className: 'row' }, btn('Play with bots', () => { mem.set('name', name.value.trim()); askTilt(); practise(name.value.trim() || 'You'); }, 'alt'), btn('How to play', () => { mem.set('name', name.value.trim()); rules(); }, 'alt')), el('a', { className: 'back', href: '../', textContent: 'All games' }));
 }
 function rules() {
   const label = () => mem.get('steer') === 'drag' ? 'Steering: drag' : 'Steering: tilt', s = btn(label(), () => { mem.set('steer', mem.get('steer') === 'drag' ? '' : 'drag'); s.textContent = label(); }, 'alt');

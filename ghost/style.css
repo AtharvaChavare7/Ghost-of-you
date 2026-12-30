@@ -1,7 +1,7 @@
-@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(vendor/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(vendor/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:swap;src:url(vendor/fonts/alegreya-sans-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"Grenze Gotisch";font-weight:700;font-display:swap;src:url(vendor/fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(../vendor/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../vendor/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:swap;src:url(../vendor/fonts/alegreya-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:700;font-display:swap;src:url(../vendor/fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:dark;--night:#3d0f18;--rug:#6e1a27;--bone:#f6ead2;--flame:#ffc24b;--ink:#2a0a10}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -56,3 +56,4 @@ li canvas{flex:none;width:34px;height:38px}
 }
 @media(max-height:620px) and (max-width:899px){#title{font-size:52px}#panel{max-height:72dvh;gap:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.back{display:grid;place-items:center;min-height:44px;color:#ffc24b;font-weight:700}

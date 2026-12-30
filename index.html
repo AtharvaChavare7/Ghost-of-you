@@ -2,22 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ghost of You</title>
-<meta name="description" content="A party game for phones. Five ghosts, one of them your friend playing live. Spot the living one.">
+<title>Pick a game</title>
+<meta name="description" content="Two party games to play with friends on your phones: Wobble and Ghost of You.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3d0f18">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236e1a27'/%3E%3Cpath d='M7 27V14a9 9 0 0118 0v13l-3-3-3 3-3-3-3 3-3-3z' fill='%23f6ead2'/%3E%3Ccircle cx='13' cy='14' r='1.8'/%3E%3Ccircle cx='19' cy='14' r='1.8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#171b28">
+<script>
+// Invite links from before the picker existed pointed here with a room code.
+if (/^#[A-Z]{4}$/i.test(location.hash)) location.replace('ghost/' + location.search + location.hash);
+</script>
+<style>
+@font-face{font-family:BC;font-weight:600;font-display:swap;src:url(wobble/vendor/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:BC;font-weight:800;font-style:italic;font-display:swap;src:url(wobble/vendor/barlow-condensed-latin-800-italic.woff2) format("woff2")}
+@font-face{font-family:AS;font-weight:500;font-display:swap;src:url(vendor/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:AS;font-weight:800;font-display:swap;src:url(vendor/fonts/alegreya-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:GG;font-weight:700;font-display:swap;src:url(vendor/fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#171b28;color:#fff4e8;display:flex;flex-direction:column;min-height:100dvh}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a{flex:1 0 300px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:24px 20px;color:inherit;text-decoration:none;isolation:isolate;-webkit-tap-highlight-color:transparent}
+a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 25%,var(--shade) 88%)}
+a:last-child{padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+a:focus-visible{outline:4px solid #fff;outline-offset:-4px}
+h2{margin:0;line-height:.9}p{margin:0;max-width:32ch;font-size:20px;line-height:1.25}
+b{align-self:start;margin-top:6px;min-height:48px;padding:0 26px;display:grid;place-items:center;border-radius:10px;font-size:21px}
+a:active b{transform:scale(.97)}
+.w{--shade:rgba(23,27,40,.94);font:600 20px BC,"Arial Narrow",sans-serif}.w img{object-position:50% 38%}
+.w h2{font:italic 800 clamp(64px,20vw,112px)/.85 BC,"Arial Narrow",sans-serif;text-transform:uppercase}.w b{background:#ff6a3d;color:#1c0d06;font-weight:800;font-style:italic}
+.g{--shade:rgba(61,15,24,.96);font:500 19px AS,system-ui,sans-serif}.g img{object-position:50% 30%}
+.g h2{font:700 clamp(52px,15.5vw,92px)/.9 GG,Georgia,serif}.g b{background:#ffc24b;color:#2a0a10;font-weight:800}
+@media(min-width:800px){body{flex-direction:row}a{flex:1;padding:48px}a:last-child{padding-bottom:48px}.w h2{font-size:clamp(80px,10vw,150px)}.g h2{font-size:clamp(68px,8vw,116px)}}
+@media(max-height:640px) and (max-width:799px){a{padding:14px 18px}b{min-height:44px}}
+</style>
 </head>
 <body>
-<header id="bar"></header>
-<div id="room"><canvas id="stage" aria-label="The haunted room, seen from above"></canvas><h1 id="title">Ghost of You</h1><div id="count" aria-live="assertive"></div></div>
-<main id="panel"></main>
-<script src="vendor/peerjs.min.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/host.js"></script>
-<script src="js/net.js"></script>
-<script src="js/art.js"></script>
-<script src="js/game.js"></script>
+<h1>Pick a game</h1>
+<a class="w" href="wobble/"><img src="img/wobble.jpg" alt=""><h2>Wobble</h2><p>Cross the rope. Your friends will help you fall.</p><b>Play</b></a>
+<a class="g" href="ghost/"><img src="img/ghost.jpg" alt=""><h2>Ghost of You</h2><p>Five ghosts. One is your friend, playing right now. Spot them.</p><b>Play</b></a>
 </body>
 </html>

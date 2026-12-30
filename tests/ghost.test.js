@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert');
-const E = require('../js/engine.js'), Host = require('../js/host.js');
+const E = require('../ghost/js/engine.js'), Host = require('../ghost/js/host.js');
 
 test('every cast has five different starting places and full-length paths', () => {
   for (let k = 0; k < 500; k++) {
