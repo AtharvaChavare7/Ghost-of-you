@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wobble</title>
+<meta name="description" content="Tilt your phone to cross a rope between two skyscrapers while your friends try to knock you off.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2233">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff6a3d'/%3E%3Cpath d='M3 25h26' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 25V12M5 17l22-6' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='7' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="A tightrope between two skyscrapers at sunset"></canvas>
+<div id="haze"></div>
+<div id="hud"></div>
+<div id="big" aria-live="assertive"></div>
+<main id="panel"><h1>Wobble</h1><p id="load">Building the city…</p></main>
+<script src="../vendor/peerjs.min.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/host.js"></script>
+<script src="js/net.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

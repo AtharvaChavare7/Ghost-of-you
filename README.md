@@ -1,3 +1,32 @@
+# Party games for phones
+
+Two browser games that share the same room codes and invite links. No install, no accounts, no build step.
+
+- **[Wobble](wobble/)** (3D): cross a rope between two skyscrapers while your friends knock you off. Open `/wobble/`.
+- **Ghost of You** (2D): spot which ghost is your friend playing live. Open `/`.
+
+## Wobble
+
+One player walks, everyone else attacks, then you swap. 2 to 8 players, or practise with bots.
+
+- **Walker:** hold the screen to walk, tilt the phone to balance. Dragging and arrow keys also work.
+- **Attackers:** spend energy on punches, fakes, pigeons, rope shakes and clouds. Each gives a 0.75 second warning.
+- **Points:** 1 per metre, a bonus for crossing, and 10 for knocking someone off.
+
+| Graphics technique | Where |
+|---|---|
+| Physically based materials (cloth sheen, clearcoat, metal), HDR light and ACES tone mapping | everywhere |
+| Image-based reflections, captured from the city itself | glass, puddles, metal, eyes |
+| Real-time soft shadows that follow the walker | `js/stage.js` |
+| Bloom, colour grading, vignette, chromatic aberration, radial blur when falling, 4x MSAA | `js/stage.js` |
+| Interior mapping: ray-traced rooms behind flat windows | `js/city.js` |
+| Height fog that glows toward the sun, procedural clouds, water and traffic | `js/city.js` |
+| Characters sculpted from signed distance fields, skinned to a 16-bone skeleton | `js/sdf.js`, `js/hero.js` |
+| Inverse kinematics for hands and feet, procedural walking and falling | `js/hero.js` |
+| Dynamic resolution to hold the frame rate | `js/stage.js` |
+
+Everything is generated in code, so there are no model or texture files. Tilt needs an `https` address.
+
 # Ghost of You
 
 A party game for phones, for 2 to 8 players. Five ghosts drift through a room. Four are recordings of earlier play. One is your friend, playing right now. Spot the living one.
@@ -50,4 +79,4 @@ npm test     # game rules (needs Node 18+)
 
 ## Credits
 
-[PeerJS](https://peerjs.com) (MIT). Fonts: Alegreya Sans and Grenze Gotisch (SIL Open Font License). Licences are in `vendor/`.
+[PeerJS](https://peerjs.com) (MIT). Fonts: Alegreya Sans and Grenze Gotisch (SIL Open Font License). Wobble uses [three.js](https://threejs.org) (MIT) and Barlow Condensed (SIL Open Font License). Licences are in the `vendor/` folders.
